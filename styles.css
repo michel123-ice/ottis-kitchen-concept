@@ -607,7 +607,7 @@ summary:focus-visible {
 }
 .menu-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: clamp(0.9rem, 2vw, 1.4rem);
   margin-top: clamp(1.4rem, 3vw, 2.2rem);
   align-items: stretch;
@@ -660,10 +660,22 @@ summary:focus-visible {
   color: var(--orange-deep);
 }
 .dish-body h3 {
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-size: clamp(1.2rem, 1.6vw, 1.42rem);
   color: var(--green-deep);
-  line-height: 1.1;
+  line-height: 1.12;
 }
+.dish-status {
+  float: right;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.18rem 0.42rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.dish-status--ok { color: #1f4d2b; background: #e2eddf; border-color: #bcd6b8; }
+.dish-status--wait { color: #7a5a34; background: #f4ead6; border-color: #e0cba4; }
 .dish-unit {
   display: inline-block;
   font-family: var(--sans);
@@ -1365,7 +1377,7 @@ summary:focus-visible {
 
 /* ---------------- Section layout: responsive ---------------- */
 @media (max-width: 900px) {
-  .menu-grid { grid-template-columns: 1fr; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
   .popular-band { grid-template-columns: 1fr; }
   .why-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
@@ -1375,10 +1387,11 @@ summary:focus-visible {
 }
 
 @media (max-width: 720px) {
+  .menu-grid { grid-template-columns: 1fr; }
   .popular-card { grid-template-columns: 1fr; }
   .popular-card img { min-height: 180px; max-height: 220px; }
   .popular-band { padding: 1.3rem 1.1rem; border-radius: 20px; }
-  .dish-body h3 { font-size: 1.45rem; }
+  .dish-body h3 { font-size: 1.4rem; }
   .why-num { font-size: 1.7rem; }
   .reviews-card { border-radius: 0 14px 14px 0; }
   .reviews-card .btn { min-height: 50px; }

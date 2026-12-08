@@ -58,9 +58,9 @@ menu, stock gallery), so it contained no additional business data.
 ### What this means for the menu
 
 Dishes such as fried rice, coconut rice, native rice, pasta, grills, soups and small chops are
-**research categories only**. None has been published by Ottis’s Kitchen, so none appears as a
-product. They are covered by a clearly marked “The rest of the menu — being confirmed” card
-that links to WhatsApp.
+**research categories only** — none has been published by Ottis’s Kitchen. Five of them are
+shown on the page as a sample line-up at the owner’s request, each tagged “To confirm” so the
+site never presents them as confirmed offerings.
 
 ### Known discrepancy to confirm
 
@@ -149,7 +149,13 @@ adapted (resized/cropped) and shared under the same licence.
 
 ## 5. Menu and WhatsApp ordering
 
-**Confirmed dish shown:** Smoky Jollof, by the litre — price displayed as “Contact us for pricing”.
+**Confirmed dish:** Smoky Jollof, by the litre — price displayed as “Contact us for pricing”.
+
+**Sample line-up (not confirmed):** Fried Rice, Coconut Rice, Grilled Chicken, Small Chops and
+Egusi & Pounded Yam were added at the owner’s request to fill the menu. They are **not**
+published by the business, so each carries a “To confirm” tag and the section is labelled
+“1 dish confirmed · 5 awaiting confirmation”. Replace or delete any dish the kitchen does not
+sell; if it is confirmed, change the tag to `dish-status--ok` / “Confirmed”.
 
 To add a dish once the owner confirms it, duplicate the `<article class="dish-card">` block:
 
@@ -197,7 +203,7 @@ system — every button only opens WhatsApp.
 
 ## 7. Still to confirm with the owner
 
-1. **Full menu and categories** — which dishes are actually sold, and their names.
+1. **Full menu and categories** — which of the five sample dishes are real, and their names.
 2. **Prices and portion sizes** — starting with the price of one litre of jollof.
 3. **The phone number** — 08104007794 vs +234 810 400 7797.
 4. **Opening hours, address and delivery areas.**
@@ -210,7 +216,7 @@ Until those arrive, keep the concept-preview notes, the “Sample photo” label
 
 ## 8. Checks performed
 
-- Chromium at 320, 390, 768 and 1440 px: no horizontal overflow, no image upscaling, all images load.
+- Chromium at 390, 768 and 1440 px: 6 menu cards, 15 photos loading, 14 credits, no horizontal overflow.
 - Every WhatsApp link opens `https://wa.me/2348104007794`; general and dish messages verified decoded.
 - No `<form>`, cart, checkout or payment element exists.
 - Heading order valid, one `<h1>`, descriptive alt text, buttons ≥46 px, footer not covered by the sticky bar.
