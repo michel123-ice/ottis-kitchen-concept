@@ -1136,6 +1136,27 @@ summary:focus-visible {
   .footer-bottom p { font-size: 0.72rem; }
 }
 
+/* Keep the sticky bar clear of the bottom-left badge on published hosts. */
+@media (max-width: 560px) {
+  .mobile-cta {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 0.55rem 0.6rem;
+    padding-bottom: calc(0.55rem + env(safe-area-inset-bottom));
+  }
+  .mobile-cta-text {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.3rem;
+    text-align: center;
+  }
+  .mobile-cta-text br { display: none; }
+  .mobile-cta .btn { width: 100%; min-height: 46px; }
+  body { padding-bottom: 7.2rem; }
+}
+
 @media (max-width: 430px) {
   .hero h1 { font-size: 2.38rem; }
   .brand-sub { font-size: 0.86rem; }

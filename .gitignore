@@ -1,2 +1,5 @@
 .freecode/
 .freecode-source-ready
+
+# Generated static publish output (not source)
+dist/

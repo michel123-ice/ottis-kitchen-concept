@@ -21,4 +21,5 @@ freecode reads this file before every change. Add anything it should always reme
 - `README.md` is the handover guide for replacing photos/placeholders, licences and publishing. `artifacts/` holds chat preview JPGs, not part of the site.
 - Git: repo `michel123-ice/ottis-kitchen-concept` (public), branch `main`. Live site via GitHub Pages: https://michel123-ice.github.io/ottis-kitchen-concept/ — pushing to `main` republishes it.
 - `.gitignore` excludes `.freecode/` and `.freecode-source-ready` (workspace internals); all site files, photos, artifacts and docs are tracked.
-- Freecode Publish panel (top right → **+** → **Publish**) is still an option for a freecode.build URL.
+- Published freecode.page copy: https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/ — publishing uses the staged `dist/` folder (git-ignored copy of site files). Update it via the workspace panel → **+** → **Publish** → **Update site**.
+- Freecode injects a `data-freecode-site-badge` (108×44, bottom-left) into the published copy only. The mobile sticky bar stacks caption-above-button at ≤560 px so the badge never covers its text; keep that clearance if the bar changes.
