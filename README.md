@@ -1,175 +1,223 @@
 # Ottis’s Kitchen — concept preview site
 
-A static, mobile-first one-page concept for a Lagos food business. No framework, no build step, no dependencies: open `index.html` and it works.
+A static, mobile-first site for a Lagos food business, built as an **independent concept
+preview**. No framework, no build step: open `index.html` and it works.
 
-> **This is an independent concept preview.** It was not commissioned, approved or operated by Ottis’s Kitchen. No dishes, prices, address, hours, delivery areas, reviews or awards have been invented. Every menu line is a placeholder.
->
 > **Concept preview — business details, menu and prices to be confirmed.**
 >
-> **Sample food images for this concept only; actual menu and photos to be confirmed.**
+> Not commissioned, approved or operated by Ottis’s Kitchen. Nothing in the menu has been
+> invented: the only dish shown is the one the business publishes itself.
 
-## Files
+---
+
+## 1. What the business research found
+
+### Source 1 — the official Facebook page
+
+`https://www.facebook.com/p/Ottiss-Kitchen-61591015022995/`
+
+Facebook blocks ordinary page scraping (302/400 to a login wall). The page’s **public embed**
+(`/plugins/page.php`) does return structured data, and that is the source used here. It exposes
+the profile metadata and the five most recent posts only — not the full archive, photos or videos.
+
+Metadata recovered from that embed:
+
+| Field | Value |
+| --- | --- |
+| Page name | Ottis’s Kitchen |
+| Canonical page | `facebook.com/1174739919056001` |
+| Category | Product/service |
+| Followers | 1.7K (rounded, as displayed) |
+| Page description | “OTTIS SERVICES — Call/WhatsApp: 08104007794 — Book today!” |
+| Instagram | none linked on the page (`pageInstagram: null`) |
+| Verified badge | no |
+
+Posts visible (5 total, Sept–Oct 2026):
+
+| Date | Type | Caption / content | Menu value |
+| --- | --- | --- | --- |
+| 2026-09-01 | video | “🔥🍚 Spot our Smoky Jollof in Litres! … Perfectly smoky, delicious, and made with love! … Ottis Kitchen signature taste! 👌🏽 DM to order 📩” | **Confirms Smoky Jollof, sold by the litre, ordered by DM** |
+| 2026-09-02 | video | no caption | none |
+| 2026-09-29 | video | no caption | none |
+| 2026-10-06 | video | Nigeria Independence celebration at “Ziba” for “Workandpray” | none — event content, unrelated to the menu |
+| 2026-10-07 | video | “ZIBA, BREATHE! … #Workandpray” | none — event content, unrelated to the menu |
+
+**Conclusion:** exactly **one** dish is publicly evidenced — **Smoky Jollof, sold by the litre**
+(“Ottis Kitchen signature taste”, order by DM). No prices, no other dishes, no opening hours and
+no address are published in the accessible content.
+
+### Source 2 — web search
+
+Public search engines returned no usable results for the business. Nothing was added from them.
+
+### Source 3 — the existing Vercel deployment
+
+`https://ottis-kitchen-concept-mo3j.vercel.app` is a mirror of this same concept build (placeholder
+menu, stock gallery), so it contained no additional business data.
+
+### What this means for the menu
+
+Dishes such as fried rice, coconut rice, native rice, pasta, grills, soups and small chops are
+**research categories only**. None has been published by Ottis’s Kitchen, so none appears as a
+product. They are covered by a clearly marked “The rest of the menu — being confirmed” card
+that links to WhatsApp.
+
+### Known discrepancy to confirm
+
+The Facebook page’s phone field shows **+234 810 400 7797**, while its description and the
+verified WhatsApp line say **08104007794 (+234 810 400 7794)**. The site uses the verified
+**+234 810 400 7794**. Ask the owner which is correct; if 7797 is live too, decide which one
+the site should use.
+
+---
+
+## 2. Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | All content, placeholders and every WhatsApp link |
-| `styles.css` | Colours, type, layout and responsive rules |
-| `script.js` | Mobile menu, scroll spy, header shadow, gentle reveals |
-| `assets/photos/*.webp` | The 10 local, optimised food photographs used on the page |
-| `assets/pattern-food.svg` | Faint pattern in the green CTA band |
-| `assets/favicon.svg` | Browser tab icon |
-| `artifacts/` | Preview images for sharing, not part of the site |
+| `index.html` | All content and every WhatsApp link |
+| `styles.css` | Colours, type, layout, responsive rules |
+| `script.js` | Mobile menu, scroll spy, header shadow, reveals, host-badge detection |
+| `scripts/fetch-unsplash.mjs` | Build-time Unsplash lookup (reads the key from the environment only) |
+| `assets/photos/*.webp` | 11 local, optimised photographs |
+| `assets/pattern-food.svg`, `assets/favicon.svg` | Decorative pattern, favicon |
+| `artifacts/` | Chat preview JPGs, not part of the site |
 
-The older `hero-dish.svg`, `dish-*.svg` and `about-pot.svg` illustrations are kept as unused reference from the first draft. Nothing on the page references them.
+Legacy SVGs from the first draft (`hero-dish.svg`, `dish-*.svg`, `about-pot.svg`) are unused.
 
-## Preview locally
+---
+
+## 3. Unsplash integration (currently dormant)
+
+`scripts/fetch-unsplash.mjs` implements the official Unsplash photo search, with:
+
+- the Access Key read from `process.env.UNSPLASH_ACCESS_KEY` — never written to disk or HTML;
+- retry/backoff on HTTP 429 and a clear failure on 401/403;
+- rate-limit headers logged;
+- the returned `urls.raw` used directly (with imgix parameters for size/format), as the API terms require;
+- photographer name, profile link and photo page kept per image;
+- the download-tracking endpoint called for every photo integrated.
+
+**It has not been run yet.** `UNSPLASH_ACCESS_KEY` is not present in this workspace’s environment,
+so the API returned nothing and no Unsplash photo is on the site. The photography currently in
+use is the licensed Wikimedia Commons set below.
+
+To switch the imagery over once the key is available:
 
 ```sh
-python3 -m http.server 3000
+UNSPLASH_ACCESS_KEY=... node scripts/fetch-unsplash.mjs
+cat data/photos.json     # pick a photo per dish
 ```
 
-Open <http://localhost:3000>.
-
-## 1. WhatsApp buttons
-
-All 12 CTA links point to **+234 810 400 7794** and carry this exact pre-filled message:
-
-> Hello Ottis’s Kitchen, I’d like to see your current menu and prices and ask about booking.
-
-That includes the header, hero, six menu-row arrows, the menu note, both booking buttons and the sticky mobile bar. Three further links (in About, the booking address line and the footer) open the same chat with no message.
-
-Search `index.html` for `wa.me/2348104007794`. If the number changes, replace it everywhere in international format with no `+`, spaces or dashes, and keep the `?text=...` part so the message stays pre-filled. The message is URL-encoded (note `%E2%80%99` for the curly apostrophe); re-encode it if you change the wording.
-
-There is no checkout, payment, order or booking system — every button only opens WhatsApp.
-
-## 2. Replace the menu placeholders
-
-In `index.html`, find the six `<div class="menu-row">` blocks inside `.menu-list`. Each currently reads:
+Then replace the relevant `<img src>` (and `alt`, `width`, `height`) and add the required credit
+line, e.g.:
 
 ```html
-<h3>Menu item <span>— details to be confirmed</span></h3>
-<p>A short description of the dish will sit here, once the kitchen confirms it.</p>
-<p class="menu-price">Price to be confirmed</p>
+<figure class="unsplash-credit">
+  Photo by <a href="https://unsplash.com/@username?utm_source=ottis_kitchen&utm_medium=referral">Name</a>
+  on <a href="https://unsplash.com/?utm_source=ottis_kitchen&utm_medium=referral">Unsplash</a>
+</figure>
 ```
 
-Replace the placeholder heading, description and price with confirmed details, for example:
+Keep the full attribution, including the `utm_*` parameters, and never commit the key.
 
-```html
-<h3>Jollof rice</h3>
-<p>Served with grilled chicken and fried plantain.</p>
-<p class="menu-price">₦0,000</p>
-```
+---
 
-Only add details the business confirms. To add a dish, duplicate one whole `<div class="menu-row">` block. To remove one, delete the block. Each row already has an arrow button that opens the pre-filled WhatsApp chat, so it works for any dish.
+## 4. Photography currently in use
 
-When menu, prices and photos are confirmed, update the menu section aside (“Every line below is a placeholder…”), the `.status-pill` text, the `.menu-note` paragraph, and the “Waiting on the business” list in About. Keep the top concept bar and footer disclaimer until the business has approved the site.
+All eleven files are local WebP, downloaded and resized; nothing is hotlinked. Every image is
+labelled as a sample and is **not** a photograph of Ottis’s Kitchen’s food.
 
-## 3. Replace the sample photographs
-
-All ten photographs are **illustrative stock images**, not photographs of Ottis’s Kitchen’s food. They were downloaded from Wikimedia Commons, resized, and re-encoded to local WebP files; the page never hotlinks an image. Each one is labelled “Sample photo” / “Stock photo”, and the gallery note repeats the disclaimer.
-
-| Used as | Local file | Subject | Photographer | Licence | Original file page |
+| Used as | Local file | Subject | Photographer | Licence | Original page |
 | --- | --- | --- | --- | --- | --- |
 | Hero | `hero-jollof.webp` | Nigerian jollof rice | Kambai Akau | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Nigerian_Jollof_rice_%40Tyap_Wiki_Zaria_Outreach.jpg) |
-| Gallery | `grilled-plantain.webp` | Grilled plantain | Mark Bonica | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Grilled_plantain.jpg) |
+| Popular card | `jollof-litres.webp` | Crop of the hero photo | Kambai Akau | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | as above |
+| Menu card | `jollof-chicken.webp` | Jollof rice and chicken | Count Zugu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Jollof_Rice_and_Chicken.jpg) |
+| About | `suya-preparation.webp` | Suya being spiced | Kambai Akau | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Suya_preparation_for_grilling_1.jpg) |
 | Gallery | `suya-skewers.webp` | Steak suya | Wikipedianaija | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Steak_Suya.jpg) |
+| Gallery | `market-produce.webp` | Tomatoes and onions | Umshushima | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Display_of_tomatoes_and_onions.jpg) |
 | Gallery | `porridge-yam.webp` | Porridge yam | NiferO | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:A_plate_of_delicious_well_garnished_porridge_yam_ready_to_eat.jpg) |
 | Gallery | `chicken-suya.webp` | Chicken suya | Nakandealiyu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Chicken_suya_also_known_as_kebab.jpg) |
-| Gallery | `market-produce.webp` | Tomatoes and onions | Umshushima | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Display_of_tomatoes_and_onions.jpg) |
-| Gallery | `jollof-chicken.webp` | Jollof rice and chicken | Count Zugu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Jollof_Rice_and_Chicken.jpg) |
 | Gallery | `soup-and-swallow.webp` | Tuwon masara and soup | Saalyha Eeman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:A_plate_of_Tuwon_Masara_and_soup.jpg) |
 | Gallery | `cooking-pot.webp` | Cooking pot on fire | Chuks Zilo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:COOKING_POT_ON_FIRE.jpg) |
-| About | `suya-preparation.webp` | Suya being spiced before grilling | Kambai Akau | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Suya_preparation_for_grilling_1.jpg) |
+| — | `grilled-plantain.webp` | Grilled plantain | Mark Bonica | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Grilled_plantain.jpg) |
 
-Attribution, licence links and an indication that the files were resized are shown in the page footer under **Photo credits & licences**. Keep that block while these sample photos remain. CC BY-SA 4.0 images are adapted (resized) and shared under the same licence; CC BY 2.0 requires attribution; CC0 has no conditions but is credited anyway.
+Credits, licence links and “Resized” notes are shown in the page footer. CC BY-SA 4.0 images are
+adapted (resized/cropped) and shared under the same licence.
 
-### Swapping in the kitchen’s own photos
+---
 
-1. Get photos from Ottis’s Kitchen with permission to use them on the website.
-2. Crop to a pleasing shape, resize to about 900 px wide for gallery/about and 1400 px for the hero, and save as WebP (quality ~70–80) to keep each file well under 250 KB. Keep the `width`/`height` attributes in the HTML in step with the new files.
-3. Replace the file in `assets/photos/` using the same filename, or update the `src` and keep the existing `alt`, `loading="lazy"` and dimensions.
-4. Write `alt` text that describes the actual photo, e.g. `alt="Jollof rice and grilled chicken prepared by Ottis’s Kitchen"`.
-5. Remove the “Sample photo” badge, the “Stock photo” tags, the hero figcaption warning, the gallery note and the footer photo-credit list once every sample photo has been replaced. If any sample remains, keep the note for that image.
-6. Update the `.about-chip` label (“Sample photo — food preparation”) and the `og:image` path if the hero changes.
+## 5. Menu and WhatsApp ordering
 
-Do not describe a stock photo as one of the business’s dishes, and do not attach a gallery photo to a specific menu row.
+**Confirmed dish shown:** Smoky Jollof, by the litre — price displayed as “Contact us for pricing”.
 
-## 4. Confirmed vs pending details
+To add a dish once the owner confirms it, duplicate the `<article class="dish-card">` block:
 
-The About section lists what is verified for this preview (Lagos food-service business, WhatsApp bookings, the verified line) and what is still missing (dish names and prices, hours, address and delivery areas, real photos).
+```html
+<article class="dish-card reveal">
+  <div class="dish-media">
+    <img src="assets/photos/your-photo.webp" width="900" height="563" loading="lazy" alt="…" />
+    <span class="chip">Sample photo</span>
+  </div>
+  <div class="dish-body">
+    <p class="dish-cat">Rice &amp; jollof</p>
+    <h3>Fried rice <span class="dish-unit">per portion</span></h3>
+    <p class="dish-desc">Short, factual description.</p>
+    <p class="dish-price">₦0,000</p>
+    <a class="btn btn--green btn--sm dish-order" href="https://wa.me/2348104007794?text=…">Order on WhatsApp</a>
+  </div>
+</article>
+```
 
-When the business supplies a detail:
+Order links must contain the dish name so the kitchen knows what the customer wants. Current
+messages (URL-encoded in `index.html`):
 
-1. Replace the matching `<li>` in the “Waiting on the business” list.
-2. Move it to the “Confirmed for this preview” list, or rename those two cards once the page becomes official.
-3. For an address, only add a map once the exact location is confirmed.
-4. Do not add hours, delivery areas or history until the business confirms them in writing.
+- General: `Hello Ottis’s Kitchen, I’d like to see your current menu and prices and ask about booking.`
+- Dish: `Hello Ottis’s Kitchen, I’d like to order a litre of your Smoky Jollof. Could you confirm today’s price, portions and availability?`
 
-## 5. Disclaimers to remove after approval
+All ordering links point to **+234 810 400 7794**. There is no checkout, payment, cart or booking
+system — every button only opens WhatsApp.
 
-Once Ottis’s Kitchen reviews and approves the site, remove or replace:
+---
 
-- The green top bar (concept-preview wording).
-- The hero photo caption warning and the gallery note.
-- The “Sample photo” / “Stock photo” labels.
-- The photo-credit `<details>` block, if no sample photos remain.
-- The “About this concept” wording and the pending/confirmed lists.
-- The footer disclaimer paragraphs.
+## 6. Sections on the page
 
-Until then, keep them: they make clear that this is a proposal, not an official site. Do not claim the business commissioned or approved it.
+1. Hero — smoky jollof by the litre
+2. About — what the business publishes about itself
+3. Our menu — verified dishes only
+4. Popular dishes — the signature litre of jollof
+5. Food gallery — labelled sample photography
+6. Why choose us — operational facts, not marketing claims
+7. Customer feedback — links to Facebook; **no quotes invented**
+8. How to order — three steps
+9. Contact — WhatsApp and Facebook
+10. Footer — social links, photo credits, disclaimers
 
-## 6. Colours, fonts and layout
+---
 
-Colours are CSS variables at the top of `styles.css`:
+## 7. Still to confirm with the owner
 
-| Variable | Value | Used for |
-| --- | --- | --- |
-| `--cream` | `#f7f1e4` | Page background |
-| `--cream-2` | `#fbf6ea` | Menu band, cards |
-| `--green` | `#1d4a24` | Buttons, headings, CTA band |
-| `--green-deep` | `#143318` | Header wordmark, footer |
-| `--orange` | `#c25b2c` | Accent headline and underline |
-| `--orange-deep` | `#9d4319` | Small accent text and orange button (contrast) |
+1. **Full menu and categories** — which dishes are actually sold, and their names.
+2. **Prices and portion sizes** — starting with the price of one litre of jollof.
+3. **The phone number** — 08104007794 vs +234 810 400 7797.
+4. **Opening hours, address and delivery areas.**
+5. **Their own food photos**, with permission to publish, to replace every sample image.
+6. **Permission to quote customer reviews**, if testimonials are wanted.
 
-Fonts are Fraunces (display) and DM Sans (text), loaded from Google Fonts in `index.html`. Caveat is no longer used; its variable can be removed if you tidy further.
+Until those arrive, keep the concept-preview notes, the “Sample photo” labels and the photo credits.
 
-Layout notes:
+---
 
-- `--shell: 1180px`, gutters scale with `clamp()`.
-- The gallery uses CSS multi-column: one column on phones, two from 560 px, three from 960 px.
-- The About arch crops photos to a 4:4.6 portrait shape.
-- Breakpoints: 1080, 900 (nav drawer + sticky bar), 720, 430.
-- The sticky mobile WhatsApp bar appears at 900 px and below; `body` gets bottom padding so it never covers the footer.
+## 8. Checks performed
 
-## Accessibility and performance notes
+- Chromium at 320, 390, 768 and 1440 px: no horizontal overflow, no image upscaling, all images load.
+- Every WhatsApp link opens `https://wa.me/2348104007794`; general and dish messages verified decoded.
+- No `<form>`, cart, checkout or payment element exists.
+- Heading order valid, one `<h1>`, descriptive alt text, buttons ≥46 px, footer not covered by the sticky bar.
+- Text contrast audited; over-photo captions sit on a dark gradient overlay.
 
-- Mobile-first; checked from 320 px to 1920 px with no horizontal overflow.
-- Text colours checked against their backgrounds for WCAG AA contrast.
-- Visible keyboard focus, skip link, labelled buttons, landmarks and descriptive `alt` text.
-- Sticky mobile CTA and main buttons are at least 44 px tall; header and footer links have enlarged hit areas.
-- Reduced-motion preferences are respected; content is visible without JavaScript.
-- All ten photos total roughly 0.6 MB; hero is preloaded, the rest are lazy-loaded with intrinsic dimensions, and no image is upscaled.
-- No tracking scripts, no third-party JavaScript, no cookies.
-
-## Publishing
-
-The site is pure static files; `index.html` must stay at the root with `assets/` beside it. No server code is needed.
-
-If you publish from Freecode, open the workspace panel (top right), tap **+**, choose **Publish**, then **Publish site** (or **Update site** for an existing link). The resulting URL is an unofficial concept preview, not an official Ottis’s Kitchen site.
-
-## Verification performed
-
-- Chromium checks at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px.
-- All 10 images load and are not upscaled; no horizontal overflow; sections do not overlap.
-- Both required CTAs, the six menu arrows, the header button and the sticky bar open `https://wa.me/2348104007794` with the exact decoded message.
-- No `<form>`, input, checkout or payment element exists.
-- Photo credits expand, alt text is present, heading order is valid, and sampled text passes AA contrast.
-
-## Published copies
+## 9. Published copies
 
 - Repository: <https://github.com/michel123-ice/ottis-kitchen-concept> (public)
-- Live GitHub Pages site: <https://michel123-ice.github.io/ottis-kitchen-concept/>
-- Freecode-hosted copy: <https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/> (re-publish from the workspace panel → **Publish** → **Update site** after changes)
-- That host injects a small fixed badge at the bottom-left. `script.js` detects `[data-freecode-site-badge]`, adds `has-host-badge` to `<body>`, and the CSS lifts the sticky bar above it. If the freecode.page copy predates that change, tap **Update site** once.
-
-Both are the unofficial concept preview, not an official Ottis’s Kitchen site. Pushing to `main` republishes the Pages site automatically. Asset paths are relative, so the site also works from a project subpath or any static host.
+- GitHub Pages: <https://michel123-ice.github.io/ottis-kitchen-concept/>
+- Freecode copy: <https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/> — update with **Publish → Update site**

@@ -5,15 +5,18 @@ freecode reads this file before every change. Add anything it should always reme
 ## Ottis’s Kitchen concept site
 - Static site, no build step: `index.html`, `styles.css`, `script.js`, `assets/`.
 - Preview locally: `python3 -m http.server $PORT --bind 0.0.0.0`.
-- Content policy: **independent concept preview**. Never invent menu items, prices, address, hours, delivery areas, reviews or awards. Six menu rows are placeholders only.
+- Content policy: **independent concept preview**. Never invent menu items, prices, address, hours, delivery areas, reviews or awards.
+- Research outcome (Aug 2026 check): Facebook blocks scraping; its public page embed exposes only 5 recent posts. Exactly one dish is publicly evidenced — **Smoky Jollof, sold by the litre** (“signature taste”, order by DM). No prices, hours or address are published. All other dish ideas are unconfirmed and must NOT be listed as products.
+- Page metadata from the embed: category Product/service, 1.7K followers, description “OTTIS SERVICES — Call/WhatsApp: 08104007794 — Book today!”, no Instagram. Phone field shows +234 810 400 7797 (conflicts with the verified …7794) — unresolved, ask owner.
+- Menu markup: `.menu-grid` with one confirmed `.dish-card` plus a dashed `.dish-card--pending` “rest of the menu” card. Add dishes by duplicating `.dish-card`; keep the dish name inside its WhatsApp `?text=`.
 - Required visible text:
   - `Concept preview — business details, menu and prices to be confirmed.` (top bar + footer)
   - `Sample food images for this concept only; actual menu and photos to be confirmed.` (gallery + footer)
   - Hero caption: stock photo is not a photo of Ottis’s Kitchen’s food.
-- Imagery: 10 local WebP photographs in `assets/photos/`, all from Wikimedia Commons with verified licences (1 CC0, 1 CC BY 2.0, 8 CC BY-SA 4.0). Do not describe them as the business’s dishes or attach them to menu rows. Keep per-image credit, licence link and “resized” note in the footer and `README.md`.
+- Imagery: 11 local WebP photographs in `assets/photos/`, all from Wikimedia Commons with verified licences (2 CC0 incl. a crop, 1 CC BY 2.0, 8 CC BY-SA 4.0). Unsplash is wired up in `scripts/fetch-unsplash.mjs` but has never run: `UNSPLASH_ACCESS_KEY` is absent from this workspace. Never hardcode the key; never ship it to the browser. Do not describe them as the business’s dishes or attach them to menu rows. Keep per-image credit, licence link and “resized” note in the footer and `README.md`.
 - Unused legacy SVGs (`hero-dish.svg`, `dish-*.svg`, `about-pot.svg`) remain from the first draft; don’t reintroduce them. `pattern-food.svg` and `favicon.svg` are active.
 - WhatsApp: 12 CTA links use `https://wa.me/2348104007794` with the single pre-filled message (curly apostrophes encoded as `%E2%80%99`). Three plain number links open chat without text. Keep number + message consistent everywhere.
-- Required button labels: “Ask for the menu” and “Enquire about booking”. No checkout, payment or booking flow — WhatsApp only.
+- Sections: hero, about, menu, popular, gallery, why, reviews, how to order, contact, footer. Reviews section links to Facebook and deliberately contains no quotes. No checkout, payment or booking flow — WhatsApp only.
 - Palette variables at the top of `styles.css` (`--cream`, `--green`, `--orange`, `--orange-deep`, `--green-deep`). Fraunces + DM Sans; Caveat no longer used.
 - Gallery is CSS multi-column (1/2/3 at 560/960 px). Breakpoints: 1080, 900 (nav drawer + sticky bar), 720, 430.
 - Accessibility checks: no overflow 320–1920, AA text contrast, 44 px primary buttons, alt text, heading order, no console errors.
