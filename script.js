@@ -44,6 +44,18 @@
     });
   }
 
+  // Some hosts inject a small fixed badge at the bottom-left of the page.
+  // Flag it so the sticky contact bar can sit above it instead of underneath.
+  function markHostBadge() {
+    if (!document.querySelector("[data-freecode-site-badge]")) return;
+    if (!document.body.classList.contains("has-host-badge")) {
+      document.body.classList.add("has-host-badge");
+    }
+  }
+  markHostBadge();
+  document.addEventListener("DOMContentLoaded", markHostBadge);
+  window.addEventListener("load", markHostBadge);
+
   if (header) {
     var onScroll = function () {
       header.classList.toggle("is-scrolled", window.scrollY > 8);

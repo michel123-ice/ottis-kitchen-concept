@@ -1137,6 +1137,15 @@ summary:focus-visible {
 }
 
 /* Keep the sticky bar clear of the bottom-left badge on published hosts. */
+@media (max-width: 900px) {
+  body.has-host-badge { padding-bottom: 8.6rem; }
+  body.has-host-badge .mobile-cta { bottom: calc(0.7rem + 58px); }
+}
+@media (max-width: 560px) {
+  body.has-host-badge .mobile-cta { padding: 0.5rem; }
+  body.has-host-badge .mobile-cta-text { display: none; }
+}
+
 @media (max-width: 560px) {
   .mobile-cta {
     flex-direction: column;
