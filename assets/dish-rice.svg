@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="rT rD">
+  <title id="rT">Illustrative bowl of rice with greens and sauce</title>
+  <desc id="rD">Original illustration, not a photograph of an Ottis’s Kitchen dish.</desc>
+  <defs>
+    <radialGradient id="rBg" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#FBF5E7"/><stop offset="1" stop-color="#EFE3CD"/></radialGradient>
+    <linearGradient id="rBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5EBD6"/><stop offset="1" stop-color="#DCC9A4"/></linearGradient>
+    <radialGradient id="rRice" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#F8DCA0"/><stop offset="1" stop-color="#D89A43"/></radialGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#rBg)"/>
+  <ellipse cx="242" cy="292" rx="154" ry="26" fill="#3A2A12" opacity=".13"/>
+  <ellipse cx="240" cy="212" rx="150" ry="118" fill="#CDB78E"/>
+  <ellipse cx="240" cy="202" rx="150" ry="112" fill="url(#rBowl)"/>
+  <ellipse cx="240" cy="198" rx="124" ry="92" fill="#FFFCF3"/>
+  <ellipse cx="236" cy="196" rx="110" ry="80" fill="url(#rRice)"/>
+  <g fill="#FAE6BC">
+    <ellipse cx="182" cy="176" rx="12" ry="5" transform="rotate(-24 182 176)"/>
+    <ellipse cx="214" cy="158" rx="12" ry="5" transform="rotate(10 214 158)"/>
+    <ellipse cx="250" cy="168" rx="12" ry="5" transform="rotate(-8 250 168)"/>
+    <ellipse cx="286" cy="186" rx="12" ry="5" transform="rotate(24 286 186)"/>
+    <ellipse cx="182" cy="208" rx="11" ry="4.6" transform="rotate(16 182 208)"/>
+    <ellipse cx="222" cy="226" rx="11" ry="4.6" transform="rotate(-30 222 226)"/>
+    <ellipse cx="266" cy="222" rx="11" ry="4.6" transform="rotate(8 266 222)"/>
+    <ellipse cx="298" cy="208" rx="10" ry="4.4" transform="rotate(-16 298 208)"/>
+  </g>
+  <path d="M188 220c12-24 40-34 64-24 22 10 30 32 18 46" fill="none" stroke="#B04A1E" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+  <g fill="#5D8045">
+    <path d="M296 162c6-26 32-38 54-26-2 22-26 38-54 26Z"/>
+    <path d="M306 172c22-12 44-4 48 14-20 10-42 4-48-14Z" fill="#7A9C57"/>
+  </g>
+  <g>
+    <circle cx="318" cy="216" r="16" fill="#C14A2C"/>
+    <circle cx="318" cy="216" r="10" fill="#E0694B"/>
+    <g fill="#F6C9A6"><circle cx="314" cy="212" r="2.2"/><circle cx="322" cy="214" r="2.2"/><circle cx="317" cy="221" r="2.2"/></g>
+  </g>
+  <g fill="#3F6234"><ellipse cx="206" cy="246" rx="12" ry="6" transform="rotate(-26 206 246)"/><ellipse cx="224" cy="252" rx="10" ry="5" transform="rotate(14 224 252)"/></g>
+  <g fill="#6E9250"><ellipse cx="272" cy="138" rx="11" ry="5" transform="rotate(-30 272 138)"/></g>
+  <g fill="#F4D9A0" opacity=".85"><circle cx="196" cy="192" r="2.2"/><circle cx="282" cy="240" r="2.2"/><circle cx="252" cy="204" r="2"/></g>
+</svg>

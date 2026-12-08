@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 720" role="img" aria-labelledby="aT aD">
+  <title id="aT">Illustrated kitchen scene with a steaming cooking pot and fresh ingredients</title>
+  <desc id="aD">Original artwork illustrating a warm kitchen. Not a photograph of Ottis’s Kitchen or its staff.</desc>
+  <defs>
+    <linearGradient id="aWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E6CF"/><stop offset="1" stop-color="#E7D8BB"/></linearGradient>
+    <linearGradient id="aPot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1B4522"/><stop offset=".45" stop-color="#2A5D31"/><stop offset="1" stop-color="#14351B"/></linearGradient>
+    <linearGradient id="aWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3B183"/><stop offset="1" stop-color="#B08A5B"/></linearGradient>
+    <pattern id="aTiles" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="80" height="80" fill="none"/>
+      <path d="M0 80h80M80 0v80" stroke="#DAC9A8" stroke-width="2"/>
+    </pattern>
+    <clipPath id="aArch"><path d="M0 720V280a280 280 0 0 1 560 0v440Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#aArch)">
+    <rect width="560" height="720" fill="url(#aWall)"/>
+    <rect width="560" height="720" fill="url(#aTiles)" opacity=".55"/>
+    <circle cx="452" cy="118" r="120" fill="#FBF3DF" opacity=".55"/>
+    <rect y="556" width="560" height="164" fill="url(#aWood)"/>
+    <rect y="556" width="560" height="10" fill="#C09A69"/>
+    <path d="M0 592h560M0 636h560M0 680h560" stroke="#A87F52" stroke-width="2" opacity=".45"/>
+
+    <ellipse cx="280" cy="562" rx="176" ry="26" fill="#6B4D2A" opacity=".18"/>
+
+    <!-- pot -->
+    <path d="M126 424h308l-20 118c-3 18-18 30-36 30H182c-18 0-33-12-36-30Z" fill="url(#aPot)"/>
+    <path d="M126 424h308l-3 20H129Z" fill="#0F2A15" opacity=".55"/>
+    <rect x="176" y="408" width="208" height="26" rx="13" fill="#27572E"/>
+    <rect x="176" y="408" width="208" height="10" rx="5" fill="#3C7443" opacity=".7"/>
+    <path d="M258 384h44a14 14 0 0 1 0 28h-44a14 14 0 0 1 0-28Z" fill="#1B4522"/>
+    <circle cx="280" cy="384" r="16" fill="#2A5D31"/>
+    <circle cx="277" cy="379" r="5" fill="#4C8A52" opacity=".8"/>
+    <g fill="none" stroke="#0F2A15" stroke-width="13" stroke-linecap="round">
+      <path d="M110 434h-26a16 16 0 0 0 0 32h26"/>
+      <path d="M450 434h26a16 16 0 0 1 0 32h-26"/>
+    </g>
+    <path d="M150 456c8 60 14 92 26 104" stroke="#4C8A52" stroke-width="9" fill="none" stroke-linecap="round" opacity=".35"/>
+
+    <!-- steam -->
+    <g stroke="#FFFFFF" stroke-opacity=".72" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M232 356c-18-28 18-44 2-74"/>
+      <path d="M288 344c-20-32 20-52 2-86"/>
+      <path d="M344 358c-16-26 14-40 2-66"/>
+    </g>
+
+    <!-- ingredients -->
+    <g>
+      <ellipse cx="104" cy="556" rx="30" ry="24" fill="#C14A2C"/>
+      <ellipse cx="104" cy="550" rx="30" ry="22" fill="#D95C3B"/>
+      <path d="M104 528c-4-10 2-18 10-20 2 10-2 18-10 20Z" fill="#4F7040"/>
+      <ellipse cx="146" cy="566" rx="24" ry="19" fill="#B23F26"/>
+      <ellipse cx="470" cy="558" rx="28" ry="22" fill="#C14A2C"/>
+      <ellipse cx="470" cy="552" rx="28" ry="20" fill="#DF6A45"/>
+      <path d="M470 532c-4-10 2-18 10-20 2 10-2 18-10 20Z" fill="#4F7040"/>
+    </g>
+    <g>
+      <path d="M196 566c-20-22-16-46 0-54 16 8 20 32 0 54Z" fill="#4F7040"/>
+      <path d="M206 572c8-24 32-34 50-24-2 22-26 34-50 24Z" fill="#6C8F4C"/>
+      <path d="M360 572c-10-22 0-42 16-44 12 16 2 38-16 44Z" fill="#5D8045"/>
+    </g>
+    <g>
+      <ellipse cx="420" cy="600" rx="46" ry="16" fill="#38602F"/>
+      <ellipse cx="420" cy="590" rx="46" ry="16" fill="#4C7A3E"/>
+      <ellipse cx="420" cy="588" rx="36" ry="11" fill="#C25B2C"/>
+      <g fill="#8C3A18"><circle cx="410" cy="586" r="2.4"/><circle cx="424" cy="590" r="2.2"/><circle cx="432" cy="584" r="2"/></g>
+    </g>
+    <g stroke="#B08A5B" stroke-width="10" stroke-linecap="round">
+      <path d="M500 520 474 620"/>
+    </g>
+    <ellipse cx="502" cy="512" rx="18" ry="14" fill="#C9A374"/>
+    <g stroke="#D9C4A2" stroke-width="6" stroke-linecap="round" opacity=".8">
+      <path d="M64 470v-60M64 410l-14-16"/>
+    </g>
+    <ellipse cx="64" cy="470" rx="7" ry="5" fill="#D9C4A2"/>
+  </g>
+  <path d="M0 720V280a280 280 0 0 1 560 0v440Z" fill="none" stroke="#1D4A24" stroke-width="2" opacity=".25"/>
+</svg>

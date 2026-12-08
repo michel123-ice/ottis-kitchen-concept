@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="gT gD">
+  <title id="gT">Illustrative grill platter with charred pieces and lime</title>
+  <desc id="gD">Original illustration, not a photograph of an Ottis’s Kitchen dish.</desc>
+  <defs>
+    <radialGradient id="gBg" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#FBF5E7"/><stop offset="1" stop-color="#EEE2CB"/></radialGradient>
+    <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C4038"/><stop offset="1" stop-color="#23261F"/></linearGradient>
+    <linearGradient id="gMeat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A66132"/><stop offset="1" stop-color="#5D2B11"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#gBg)"/>
+  <ellipse cx="240" cy="286" rx="168" ry="28" fill="#3A2A12" opacity=".14"/>
+  <ellipse cx="240" cy="204" rx="172" ry="112" fill="url(#gPlate)"/>
+  <ellipse cx="240" cy="198" rx="152" ry="96" fill="#2E332B"/>
+  <g>
+    <path d="M168 210c-6-30 18-56 50-54 34 2 54 24 52 50-2 28-26 46-54 44-28-2-44-18-48-40Z" fill="url(#gMeat)"/>
+    <g stroke="#331708" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M156 182l104 26"/><path d="M164 204l104 26"/><path d="M172 226l100 22"/></g>
+    <path d="M186 166c18-10 40-8 54 2" stroke="#C68B58" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+  </g>
+  <g>
+    <path d="M258 250c-4-24 14-44 40-44 28 0 44 18 44 40 0 24-18 40-42 40-24 0-40-16-42-36Z" fill="url(#gMeat)"/>
+    <g stroke="#331708" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M250 228l90 22"/><path d="M256 248l88 22"/></g>
+  </g>
+  <g transform="rotate(-18 348 268)">
+    <path d="M318 268a30 30 0 0 1 60 0Z" fill="#9CB85C"/>
+    <path d="M324 266a24 24 0 0 1 48 0Z" fill="#CFE0A2"/>
+    <path d="M336 266h24" stroke="#F4F7E4" stroke-width="2"/>
+  </g>
+  <g fill="none" stroke="#A25E7E" stroke-width="4" stroke-linecap="round">
+    <path d="M120 236c10-16 28-20 42-10"/><path d="M128 250c8-10 22-14 32-6"/>
+  </g>
+  <g stroke="#3F6234" stroke-width="4" fill="none" stroke-linecap="round">
+    <path d="M300 140c-2-24 8-38 22-46"/>
+    <path d="M312 118c-12 0-20-6-22-16 12-2 20 4 22 16Z" fill="#6E9250" stroke="none"/>
+    <path d="M322 104c2-12 10-18 20-16 0 12-8 16-20 16Z" fill="#6E9250" stroke="none"/>
+  </g>
+  <g fill="#C14A2C"><circle cx="150" cy="150" r="13"/><circle cx="150" cy="150" r="8" fill="#E0694B"/></g>
+  <g fill="#F4D9A0" opacity=".8"><circle cx="384" cy="206" r="2.4"/><circle cx="398" cy="222" r="2"/><circle cx="372" cy="230" r="2"/></g>
+</svg>

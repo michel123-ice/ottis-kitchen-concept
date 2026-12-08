@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="dT dD">
+  <title id="dT">Illustrative glass of chilled red drink with mint and lime</title>
+  <desc id="dD">Original illustration, not a photograph of an Ottis’s Kitchen drink.</desc>
+  <defs>
+    <radialGradient id="dBg" cx="50%" cy="36%" r="78%"><stop offset="0" stop-color="#FBF5E7"/><stop offset="1" stop-color="#EFE3CD"/></radialGradient>
+    <linearGradient id="dDrink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4422E"/><stop offset="1" stop-color="#7D1D1A"/></linearGradient>
+    <linearGradient id="dGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset=".45" stop-color="#FFFFFF" stop-opacity=".12"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".4"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#dBg)"/>
+  <ellipse cx="240" cy="302" rx="132" ry="20" fill="#3A2A12" opacity=".14"/>
+  <ellipse cx="240" cy="296" rx="118" ry="16" fill="#E4D3B2"/>
+  <ellipse cx="240" cy="293" rx="118" ry="14" fill="#F7EEDB"/>
+  <path d="M180 108h120l-14 172c-2 12-12 20-24 20h-44c-12 0-22-8-24-20Z" fill="#FDF8EC"/>
+  <path d="M186 132h108l-12 146c-1 9-9 15-18 15h-48c-9 0-17-6-18-15Z" fill="url(#dDrink)"/>
+  <path d="M186 132h108" stroke="#E9DCC2" stroke-width="4"/>
+  <g fill="#FFFFFF" opacity=".28">
+    <path d="M206 152h30l-4 26h-26Z"/>
+    <path d="M252 142h26l-6 30h-24Z"/>
+    <path d="M220 206h24l-4 22h-20Z"/>
+  </g>
+  <path d="M186 132h108l-12 146c-1 9-9 15-18 15h-48c-9 0-17-6-18-15Z" fill="url(#dGlass)"/>
+  <g>
+    <path d="M300 108 272 38" stroke="#D9CBB0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M300 108 272 38" stroke="#F4EBD8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#5D8045">
+    <path d="M252 104c-14-16-8-36 8-40 12 12 10 32-8 40Z"/>
+    <path d="M262 108c10-16 30-18 38-4-10 14-28 18-38 4Z" fill="#7A9C57"/>
+  </g>
+  <g transform="translate(212 110)">
+    <circle r="26" fill="#9CB85C"/>
+    <circle r="20" fill="#D6E6AE"/>
+    <g stroke="#F6F9EA" stroke-width="2"><path d="M0-19V19M-19 0H19M-13-13 13 13M-13 13 13-13"/></g>
+  </g>
+  <g fill="#FFFFFF" opacity=".45"><circle cx="196" cy="196" r="3"/><circle cx="280" cy="214" r="2.4"/><circle cx="212" cy="262" r="2.6"/></g>
+</svg>

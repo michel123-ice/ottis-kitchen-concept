@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="sT sD">
+  <title id="sT">Illustrative bowl of dip with flatbread</title>
+  <desc id="sD">Original illustration, not a photograph of an Ottis’s Kitchen dish.</desc>
+  <defs>
+    <radialGradient id="sBg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#FBF5E7"/><stop offset="1" stop-color="#F0E5CF"/></radialGradient>
+    <linearGradient id="sBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#21522A"/><stop offset="1" stop-color="#12331A"/></linearGradient>
+    <linearGradient id="sBread" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFAC"/><stop offset="1" stop-color="#D9B36A"/></linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sBg)"/>
+  <ellipse cx="238" cy="286" rx="150" ry="26" fill="#3A2A12" opacity=".12"/>
+  <g transform="rotate(-8 150 250)">
+    <path d="M74 262 236 236l6 40L84 300Z" fill="url(#sBread)"/>
+    <path d="M92 264 226 242" stroke="#C79A4F" stroke-width="3" opacity=".6"/>
+    <path d="M100 280 218 260" stroke="#C79A4F" stroke-width="3" opacity=".45"/>
+  </g>
+  <g transform="rotate(12 190 300)">
+    <path d="M120 300 274 270l8 36-152 28Z" fill="url(#sBread)"/>
+    <path d="M136 302 262 280" stroke="#C79A4F" stroke-width="3" opacity=".5"/>
+  </g>
+  <ellipse cx="300" cy="196" rx="126" ry="122" fill="url(#sBowl)"/>
+  <ellipse cx="300" cy="188" rx="126" ry="118" fill="#1B4423"/>
+  <ellipse cx="300" cy="186" rx="104" ry="96" fill="#E9D9B8"/>
+  <ellipse cx="300" cy="190" rx="94" ry="86" fill="#C9642F"/>
+  <path d="M244 186c10-26 38-40 64-34 26 6 44 30 38 52-6 22-32 34-56 28-26-6-52-24-46-46Z" fill="#D9753C"/>
+  <path d="M262 176c14-18 44-22 60-8 12 12 8 30-8 36" fill="none" stroke="#F2C58E" stroke-width="9" stroke-linecap="round" opacity=".85"/>
+  <g fill="#3F6234"><ellipse cx="330" cy="160" rx="14" ry="7" transform="rotate(-24 330 160)"/><ellipse cx="348" cy="172" rx="11" ry="6" transform="rotate(16 348 172)"/><ellipse cx="252" cy="212" rx="12" ry="6" transform="rotate(12 252 212)"/></g>
+  <g fill="#8E4230"><circle cx="280" cy="214" r="3"/><circle cx="316" cy="146" r="2.6"/><circle cx="340" cy="210" r="2.6"/></g>
+  <path d="M300 118c-4-18 4-30 16-36" stroke="#3F6234" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="#6E9250"><ellipse cx="312" cy="100" rx="12" ry="6" transform="rotate(-28 312 100)"/><ellipse cx="300" cy="88" rx="10" ry="5" transform="rotate(20 300 88)"/></g>
+</svg>
