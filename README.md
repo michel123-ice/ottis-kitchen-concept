@@ -140,7 +140,7 @@ labelled as a sample and is **not** a photograph of Ottis’s Kitchen’s food.
 | Gallery | `chicken-suya.webp` | Chicken suya | Nakandealiyu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Chicken_suya_also_known_as_kebab.jpg) |
 | Gallery | `soup-and-swallow.webp` | Tuwon masara and soup | Saalyha Eeman | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:A_plate_of_Tuwon_Masara_and_soup.jpg) |
 | Gallery | `cooking-pot.webp` | Cooking pot on fire | Chuks Zilo | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:COOKING_POT_ON_FIRE.jpg) |
-| — | `grilled-plantain.webp` | Grilled plantain | Mark Bonica | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Grilled_plantain.jpg) |
+| *(not used)* | `grilled-plantain.webp` | Grilled plantain — kept in `assets/`, no longer referenced | Mark Bonica | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Grilled_plantain.jpg) |
 
 Credits, licence links and “Resized” notes are shown in the page footer. CC BY-SA 4.0 images are
 adapted (resized/cropped) and shared under the same licence.
