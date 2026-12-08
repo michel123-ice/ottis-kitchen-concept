@@ -170,5 +170,6 @@ If you publish from Freecode, open the workspace panel (top right), tap **+**, c
 - Repository: <https://github.com/michel123-ice/ottis-kitchen-concept> (public)
 - Live GitHub Pages site: <https://michel123-ice.github.io/ottis-kitchen-concept/>
 - Freecode-hosted copy: <https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/> (re-publish from the workspace panel → **Publish** → **Update site** after changes)
+- That host injects a small fixed badge at the bottom-left. `script.js` detects `[data-freecode-site-badge]`, adds `has-host-badge` to `<body>`, and the CSS lifts the sticky bar above it. If the freecode.page copy predates that change, tap **Update site** once.
 
 Both are the unofficial concept preview, not an official Ottis’s Kitchen site. Pushing to `main` republishes the Pages site automatically. Asset paths are relative, so the site also works from a project subpath or any static host.
