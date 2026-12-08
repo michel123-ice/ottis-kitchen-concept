@@ -26,3 +26,12 @@ freecode reads this file before every change. Add anything it should always reme
 - `.gitignore` excludes `.freecode/` and `.freecode-source-ready` (workspace internals); all site files, photos, artifacts and docs are tracked.
 - Published freecode.page copy: https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/ — publishing uses the staged `dist/` folder (git-ignored copy of site files). Update it via the workspace panel → **+** → **Publish** → **Update site**.
 - Freecode injects a `data-freecode-site-badge` (108×44, bottom-left) into the published copy only. The mobile sticky bar stacks caption-above-button at ≤560 px so the badge never covers its text; keep that clearance if the bar changes.
+
+## Publishing route
+
+Freecode Publish refuses static-only publishing while a project secret is saved (there is a
+shared `UNSPLASH_ACCESS_KEY`). So the project ships a minimal static Worker:
+`wrangler.jsonc` (`assets.directory: ./dist`, binding `ASSETS`) + `worker/index.js`, which only
+serves `dist` and redirects `/index.html` to `/`. It never reads the secret — keep it that way
+so the key cannot reach the browser. Rebuild `dist/` before each publish; `not_found_handling`
+is `single-page-application`, and Freecode rejects `observability` in wrangler config.

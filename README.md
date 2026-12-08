@@ -222,8 +222,19 @@ Until those arrive, keep the concept-preview notes, the “Sample photo” label
 - Heading order valid, one `<h1>`, descriptive alt text, buttons ≥46 px, footer not covered by the sticky bar.
 - Text contrast audited; over-photo captions sit on a dark gradient overlay.
 
-## 9. Published copies
+## 9. Publishing
+
+The site is static, but Freecode Publish runs in Worker mode once a project secret exists
+(an `UNSPLASH_ACCESS_KEY` is saved in Project Secrets). `wrangler.jsonc` + `worker/index.js`
+therefore provide a minimal static host: the Worker only serves `./dist` through the `ASSETS`
+binding and never reads the secret. Keep `dist/` in sync before publishing:
+
+```sh
+rm -rf dist && mkdir -p dist && cp index.html styles.css script.js dist/ && cp -r assets dist/
+```
+
+## 10. Published copies
 
 - Repository: <https://github.com/michel123-ice/ottis-kitchen-concept> (public)
 - GitHub Pages: <https://michel123-ice.github.io/ottis-kitchen-concept/>
-- Freecode copy: <https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/> — update with **Publish → Update site**
+- Freecode copy: <https://s-prod-63c43d94-e050-4a19-b37a-7cedf3855e25.freecode.page/> — live, rebuilt via **Publish → Update site**
