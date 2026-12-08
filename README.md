@@ -164,3 +164,10 @@ If you publish from Freecode, open the workspace panel (top right), tap **+**, c
 - Both required CTAs, the six menu arrows, the header button and the sticky bar open `https://wa.me/2348104007794` with the exact decoded message.
 - No `<form>`, input, checkout or payment element exists.
 - Photo credits expand, alt text is present, heading order is valid, and sampled text passes AA contrast.
+
+## Published copies
+
+- Repository: <https://github.com/michel123-ice/ottis-kitchen-concept> (public)
+- Live GitHub Pages site: <https://michel123-ice.github.io/ottis-kitchen-concept/>
+
+Both are the unofficial concept preview, not an official Ottis’s Kitchen site. Pushing to `main` republishes the Pages site automatically. Asset paths are relative, so the site also works from a project subpath or any static host.

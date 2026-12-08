@@ -19,4 +19,6 @@ freecode reads this file before every change. Add anything it should always reme
 - Accessibility checks: no overflow 320–1920, AA text contrast, 44 px primary buttons, alt text, heading order, no console errors.
 - Browser checks used `/usr/lib/chromium/chromium-headless-shell` with Playwright from `/opt/freecode-tools/node_modules`.
 - `README.md` is the handover guide for replacing photos/placeholders, licences and publishing. `artifacts/` holds chat preview JPGs, not part of the site.
-- Publish via workspace panel: top right → **+** → **Publish** → **Publish site** / **Update site**. No public URL has been issued yet.
+- Git: repo `michel123-ice/ottis-kitchen-concept` (public), branch `main`. Live site via GitHub Pages: https://michel123-ice.github.io/ottis-kitchen-concept/ — pushing to `main` republishes it.
+- `.gitignore` excludes `.freecode/` and `.freecode-source-ready` (workspace internals); all site files, photos, artifacts and docs are tracked.
+- Freecode Publish panel (top right → **+** → **Publish**) is still an option for a freecode.build URL.
